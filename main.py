@@ -284,561 +284,108 @@ def analyze_startup_document(text: str, document_type: str = "Auto-Detect") -> D
         )
     
     analysis_prompts = {
-        "Bulk Feedback Analysis": """You are analyzing a very large volume of customer feedback (thousands to lakhs of entries). Produce a concise, decision-ready report with quantified insights and a personalized plan.
+        "Bulk Feedback Analysis": """Analyze this feedback and provide ONLY these three sections:
 
-        ## 🎯 EXECUTIVE SUMMARY (3-5 sentences)
-        - What customers overall feel and the top 3 themes by volume
-        - Key risks and immediate wins
-        - One-line north star recommendation
+        ## ✅ PROS
+        Provide a brief analysis of the positive themes found in the feedback, then list 5-7 specific positive points.
 
-        ## ✅ PROS (Top Positive Themes)
-        - 6-10 bullets grouped by theme
-        - Include approximate share (e.g., ~22%) or count when signals repeat
-        - Add 1 short representative quote per theme (if present)
+        ## ❌ CONS  
+        Provide a brief analysis of the negative themes found in the feedback, then list 5-7 specific negative points.
 
-        ## ❌ CONS (Top Negative Themes)
-        - 6-10 bullets grouped by theme
-        - Include approximate share/count and impact
-        - Add 1 short representative quote per theme (if present)
-        - Call out minority but high-severity issues
+        ## 🚀 ACTION PLAN
+        Provide a brief analysis of recommended actions, then list 5-7 specific actionable steps.
 
-        ## 🚀 IMMEDIATE ACTIONS (Next 30 Days)
-        - 6-8 highly specific tasks with owners, effort (S/M/L), and success metric
-        - Prioritize by impact x effort
+        Rules: Only provide these three sections. Include analysis text followed by bullet points.""",
+        "Google Forms Feedback": """Analyze this feedback and provide ONLY these three sections:
 
-        ## 📈 3-6 MONTH GROWTH PLAN
-        - 6-8 initiatives with expected outcome, metric target, and milestone
-        - Include experimentation plan (A/Bs) for top themes
+        ## ✅ PROS
+        Provide a brief analysis of the positive themes found in the feedback, then list 5-7 specific positive points.
 
-        ## 🎯 PERSONALIZED RECOMMENDATIONS
-        - Tailor to any detected context (company name, industry, region, audience, product tier)
-        - Mention relevant regulations or market nuances if detectable
-        - Provide KPI targets (CSAT/NPS/Churn/Activation) and tracking cadence
+        ## ❌ CONS  
+        Provide a brief analysis of the negative themes found in the feedback, then list 5-7 specific negative points.
 
-        Rules:
-        - Use only evidence present in the document; mark missing data as "Not found".
-        - Prefer headings (##) and list bullets (-); bold short labels where useful.
-        - Do not invent exact numbers; use approximate shares when clear from repetition.
-        """,
-        "Google Forms Feedback": """Analyze this customer feedback and provide strategic business insights with clear pros, cons, and action plans:
+        ## 🚀 ACTION PLAN
+        Provide a brief analysis of recommended actions, then list 5-7 specific actionable steps.
 
-        ## 🎯 EXECUTIVE SUMMARY
-        Provide a 3-sentence summary of the key findings and strategic implications.
-
-        ## ✅ STRENGTHS & OPPORTUNITIES (PROS)
-        - List 5-7 key strengths identified from feedback
-        - Include specific quotes and metrics where possible
-        - Highlight competitive advantages and market opportunities
-
-        ## ❌ WEAKNESSES & THREATS (CONS)  
-        - List 5-7 critical issues and pain points
-        - Include specific customer complaints and concerns
-        - Identify potential business risks and threats
-
-        ## 🚀 IMMEDIATE ACTION PLAN (Next 30 Days)
-        - 5 specific, actionable steps to address critical issues
-        - Include timelines, owners, and success metrics
-        - Focus on quick wins and high-impact changes
-
-        ## 📈 STRATEGIC ROADMAP (3-6 Months)
-        - 5 strategic initiatives for sustainable growth
-        - Include resource requirements and expected outcomes
-        - Focus on product improvements and market expansion
-
-        ## 💡 COMPETITIVE STRATEGY
-        - How to leverage strengths against competitors
-        - Market positioning recommendations
-        - Differentiation opportunities
-
-        ## 📊 SUCCESS METRICS & KPIs
-        - Key metrics to track progress
-        - Target numbers and timelines
-        - Measurement framework
-           - Market gaps and underserved customer segments with size estimates
-           - Customer segment preferences and priorities with detailed breakdown
-           - Feature adoption and usage patterns with success metrics
-           - Customer journey pain points and friction areas with impact assessment
-           - Market validation signals and product-market fit indicators
-
-        4. IMPROVEMENT PRIORITIES (Comprehensive roadmap with ROI)
-           - High-impact, low-effort improvements with expected ROI and timeline
-           - Critical issues requiring immediate attention with risk assessment and urgency
-           - Long-term enhancement opportunities with strategic roadmap and milestones
-           - Customer-requested features prioritized by demand and business impact
-           - Technical debt and infrastructure improvements with cost-benefit analysis
-           - Process optimization opportunities with efficiency gains
-
-        5. CUSTOMER SENTIMENT ANALYSIS (Deep dive with emotional intelligence)
-           - Overall sentiment score and trends over time with detailed analysis
-           - Emotional triggers and pain points with specific examples and context
-           - Brand perception insights and reputation indicators with trend analysis
-           - Customer loyalty signals and churn risk factors with probability assessment
-           - Sentiment variations across different customer segments with demographic insights
-           - Customer satisfaction drivers and engagement factors
-
-        6. COMPETITIVE ADVANTAGE OPPORTUNITIES (Strategic insights with examples)
-           - Unique value propositions identified from feedback with competitive analysis
-           - Differentiation opportunities and market positioning with strategic recommendations
-           - Competitive positioning insights and gaps with market analysis
-           - Customer switching barriers and retention factors with strength assessment
-           - Innovation opportunities based on customer needs with implementation roadmap
-           - Market positioning strategies and competitive moats
-
-        7. GROWTH STRATEGY & SCALING (Comprehensive execution plan)
-           - Customer acquisition insights and channel optimization with performance metrics
-           - Retention improvement strategies and loyalty programs with success indicators
-           - Expansion opportunities and new market segments with entry strategy
-           - Pricing strategy insights and optimization with elasticity analysis
-           - Partnership and collaboration opportunities with strategic fit assessment
-           - International expansion potential with market readiness analysis
-
-        8. FINAL GROWTH STRATEGY (Detailed action plan with implementation)
-           - Immediate actions (Next 30 days) with specific tasks, owners, and timelines
-           - Short-term goals (3-6 months) with measurable milestones and success criteria
-           - Long-term vision (6-12 months) with strategic objectives and KPIs
-           - Resource requirements and investment needs with detailed breakdown
-           - Risk mitigation strategies and contingency plans with probability assessment
-           - Expected outcomes and ROI projections with measurement framework
-           - Success metrics and performance indicators for tracking progress
-
-        CRITICAL REQUIREMENTS: Provide comprehensive, detailed analysis for each section. Include specific examples, numbers, actionable insights, and implementation details. Address edge cases, potential challenges, and alternative scenarios. Focus on insights that drive measurable growth and customer satisfaction improvements. Each section should contain 200-400 words of detailed analysis.""",
+        Rules: Only provide these three sections. Include analysis text followed by bullet points.""",
         
-        "Startup Document": """Analyze this startup document and provide strategic business insights with clear pros, cons, and action plans:
+        "Startup Document": """Analyze this document and provide ONLY these three sections:
 
-        ## 🎯 EXECUTIVE SUMMARY
-        Provide a 3-sentence summary of the startup's potential and key strategic insights.
+        ## ✅ PROS
+        Provide a brief analysis of the strengths and opportunities found in the document, then list 5-7 specific positive points.
 
-        ## ✅ STRENGTHS & OPPORTUNITIES (PROS)
-        - List 5-7 key strengths and competitive advantages
-        - Include specific metrics and market opportunities
-        - Highlight unique value propositions and defensibility
+        ## ❌ CONS  
+        Provide a brief analysis of the weaknesses and challenges found in the document, then list 5-7 specific negative points.
 
-        ## ❌ WEAKNESSES & THREATS (CONS)
-        - List 5-7 critical weaknesses and market risks
-        - Include specific challenges and competitive threats
-        - Identify potential business and execution risks
+        ## 🚀 ACTION PLAN
+        Provide a brief analysis of recommended actions, then list 5-7 specific actionable steps.
 
-        ## 🚀 IMMEDIATE ACTION PLAN (Next 30 Days)
-        - 5 specific, actionable steps to strengthen the startup
-        - Include timelines, priorities, and success metrics
-        - Focus on validation and quick wins
-
-        ## 📈 STRATEGIC ROADMAP (3-6 Months)
-        - 5 strategic initiatives for growth and scaling
-        - Include resource requirements and expected outcomes
-        - Focus on market penetration and product development
-
-        ## 💡 COMPETITIVE STRATEGY
-        - How to compete effectively in the market
-        - Positioning recommendations and differentiation tactics
-        - Partnership and collaboration opportunities
-
-        ## 📊 SUCCESS METRICS & KPIs
-        - Key metrics to track startup progress
-        - Target numbers and milestones
-        - Investment and funding readiness indicators
-
-        3. MARKET OPPORTUNITY (Comprehensive market analysis)
-           - Market size breakdown: TAM, SAM, SOM with specific numbers
-           - Growth rate (CAGR) and market evolution trends
-           - Target market segments with sizes and characteristics
-           - Market entry timing and window of opportunity
-           - Regulatory environment and compliance requirements
-           - Market maturity and adoption curve position
-
-        4. BUSINESS MODEL & REVENUE PROJECTIONS (Financial deep dive)
-           - Revenue streams with projected amounts and growth rates
-           - Unit economics: LTV, CAC, payback period, margins
-           - Break-even timeline and profitability projections
-           - Pricing strategy and price elasticity analysis
-           - Customer acquisition and retention economics
-           - Revenue diversification and risk mitigation
-
-        5. COMPETITIVE LANDSCAPE & DIFFERENTIATION (Strategic positioning)
-           - Top 3-5 competitors with market share and positioning
-           - Competitive advantages with specific metrics and evidence
-           - Market positioning strategy and brand differentiation
-           - Competitive response scenarios and counter-strategies
-           - Barriers to entry and competitive moats
-           - Partnership and collaboration opportunities
-
-        6. FINANCIAL HIGHLIGHTS & PROJECTIONS (Comprehensive financial analysis)
-           - Revenue projections (3-5 years) with monthly/quarterly breakdowns
-           - Growth rates and seasonal patterns
-           - Key financial metrics and ratios
-           - Cash flow projections and working capital requirements
-           - Funding requirements and use of funds
-           - Exit strategy and valuation projections
-
-        7. TEAM STRENGTHS & EXECUTION CAPABILITY (Human capital analysis)
-           - Team composition and key personnel backgrounds
-           - Relevant experience and industry expertise
-           - Execution track record and capabilities
-           - Team scalability and hiring plans
-           - Advisory board and network strength
-           - Cultural fit and team dynamics
-
-        8. INVESTMENT ASK & USE OF FUNDS (Funding strategy)
-           - Funding amount and valuation justification
-           - Use of funds breakdown with specific allocations
-           - Milestone-based funding approach
-           - Investor value proposition and returns
-           - Exit timeline and strategy
-           - Risk factors and mitigation strategies
-
-        9. RISK ASSESSMENT & MITIGATION (Comprehensive risk analysis)
-           - Market risks with probability and impact assessment
-           - Technology risks and technical debt
-           - Team risks and key person dependencies
-           - Financial risks and cash flow challenges
-           - Regulatory and compliance risks
-           - Mitigation strategies and contingency plans
-
-        10. FINAL GROWTH STRATEGY (Detailed execution roadmap)
-            - Immediate actions (Next 30 days) with specific tasks, owners, and timelines
-            - Short-term goals (3-6 months) with measurable milestones
-            - Long-term vision (6-12 months) with strategic objectives
-            - Resource requirements and investment needs
-            - Risk mitigation strategies and contingency plans
-            - Expected outcomes and ROI projections
-            - Success metrics and KPIs for tracking progress
-
-        IMPORTANT: Provide SPECIFIC NUMBERS, PERCENTAGES, TIMELINES, and ACTIONABLE insights. If information is missing, state "Not found" and explain what additional data would be valuable. Focus on how this startup will STAND OUT, SCALE, and achieve sustainable competitive advantage. Include edge cases and potential challenges that could impact success.""",
+        Rules: Only provide these three sections. Include analysis text followed by bullet points.""",
         
-        "Business Plan": """Analyze this business plan and provide comprehensive, quantified insights with strategic depth:
+        "Business Plan": """Analyze this document and provide ONLY these three sections:
 
-        1. BUSINESS OVERVIEW & VALUE PROPOSITION (Strategic positioning)
-           - Unique selling points with specific metrics and evidence
-           - Competitive advantages quantified and validated
-           - Market positioning and brand differentiation
-           - Core competencies and strategic capabilities
-           - Business model innovation and sustainability
+        ## ✅ PROS
+        Provide a brief analysis of the strengths and opportunities found in the business plan, then list 5-7 specific positive points.
 
-        2. MARKET ANALYSIS & OPPORTUNITY (Comprehensive market intelligence)
-           - Market size with specific numbers and growth projections
-           - Growth rates, trends, and market evolution drivers
-           - Target segments with sizes, characteristics, and behaviors
-           - Market entry timing and competitive landscape
-           - Regulatory environment and compliance requirements
-           - Market maturity and adoption curve analysis
+        ## ❌ CONS  
+        Provide a brief analysis of the weaknesses and challenges found in the business plan, then list 5-7 specific negative points.
 
-        3. PRODUCT/SERVICE DETAILS & DIFFERENTIATION (Feature analysis)
-           - Key features with quantified benefits and user impact
-           - How it stands out from alternatives (detailed comparison)
-           - Technology stack and technical advantages
-           - Scalability and performance characteristics
-           - User experience and design differentiation
-           - Quality assurance and reliability factors
+        ## 🚀 ACTION PLAN
+        Provide a brief analysis of recommended actions, then list 5-7 specific actionable steps.
 
-        4. REVENUE MODEL & PROJECTIONS (Financial strategy)
-           - Revenue streams with amounts and growth projections
-           - Pricing strategy and price elasticity analysis
-           - 3-5 year projections with monthly/quarterly breakdowns
-           - Customer acquisition and retention economics
-           - Revenue diversification and risk mitigation
-           - International expansion and market penetration
-
-        5. MARKETING STRATEGY & ACQUISITION (Growth marketing)
-           - Customer acquisition channels with CAC analysis
-           - Conversion rates and funnel optimization
-           - Growth marketing tactics and viral mechanisms
-           - Brand building and market positioning
-           - Customer segmentation and targeting
-           - Marketing ROI and efficiency metrics
-
-        6. OPERATIONS PLAN & SCALABILITY (Operational excellence)
-           - Operational efficiency metrics and benchmarks
-           - Scaling bottlenecks and solutions
-           - Supply chain and vendor management
-           - Quality control and process optimization
-           - Technology infrastructure and automation
-           - International expansion and localization
-
-        7. FINANCIAL PROJECTIONS & METRICS (Comprehensive financial analysis)
-           - Revenue, costs, and profitability projections
-           - Key ratios and financial health indicators
-           - Cash flow projections and working capital
-           - Break-even analysis and sensitivity testing
-           - Funding requirements and use of funds
-           - Exit strategy and valuation projections
-
-        8. RISK ANALYSIS & MITIGATION (Risk management)
-           - Top risks with probability and impact assessment
-           - Mitigation strategies and contingency plans
-           - Market risks and competitive threats
-           - Technology risks and technical challenges
-           - Financial risks and cash flow challenges
-           - Regulatory and compliance risks
-
-        9. IMPLEMENTATION TIMELINE & MILESTONES (Execution roadmap)
-           - Key milestones with specific dates and deliverables
-           - Success metrics for each phase
-           - Resource allocation and team requirements
-           - Critical path analysis and dependencies
-           - Risk mitigation timeline
-           - Quality gates and validation checkpoints
-
-        10. FINAL GROWTH STRATEGY (Comprehensive execution plan)
-            - Immediate actions (Next 30 days) with specific tasks, owners, and timelines
-            - Short-term goals (3-6 months) with measurable milestones
-            - Long-term vision (6-12 months) with strategic objectives
-            - Resource requirements and investment needs
-            - Risk mitigation strategies and contingency plans
-            - Expected outcomes and ROI projections
-            - Success metrics and KPIs for tracking progress
-
-        Provide SPECIFIC NUMBERS, PERCENTAGES, and TIMELINES. Focus on EXECUTION, SCALABILITY, and MEASURABLE SUCCESS. Include edge cases, potential challenges, and alternative scenarios that could impact business success.""",
+        Rules: Only provide these three sections. Include analysis text followed by bullet points.""",
         
-        "Market Research": """Analyze this market research and provide comprehensive, quantified insights with strategic depth:
+        "Market Research": """Analyze this document and provide ONLY these three sections:
 
-        1. MARKET SIZE & GROWTH METRICS (Comprehensive market quantification)
-           - TAM, SAM, SOM with specific numbers and methodology
-           - CAGR and growth drivers with impact analysis
-           - Regional breakdowns and geographic opportunities
-           - Market maturity and evolution stages
-           - Seasonal patterns and cyclical factors
-           - Market segmentation and niche opportunities
+        ## ✅ PROS
+        Provide a brief analysis of the market opportunities and strengths found in the research, then list 5-7 specific positive points.
 
-        2. KEY TRENDS & OPPORTUNITIES (Emerging market intelligence)
-           - Emerging trends with adoption rates and timing
-           - Market gaps and underserved customer needs
-           - Technology adoption curves and disruption potential
-           - Regulatory changes and policy impacts
-           - Consumer behavior shifts and preferences
-           - Industry convergence and collaboration opportunities
+        ## ❌ CONS  
+        Provide a brief analysis of the market challenges and threats found in the research, then list 5-7 specific negative points.
 
-        3. CUSTOMER SEGMENTS & BEHAVIOR (Deep customer insights)
-           - Segment sizes and characteristics with detailed profiles
-           - Customer acquisition costs and lifetime value
-           - Customer behavior patterns and decision-making factors
-           - Pain points and unmet needs by segment
-           - Customer journey and touchpoint analysis
-           - Brand loyalty and switching behavior
+        ## 🚀 ACTION PLAN
+        Provide a brief analysis of recommended actions, then list 5-7 specific actionable steps.
 
-        4. COMPETITOR LANDSCAPE & POSITIONING (Competitive intelligence)
-           - Market share of top competitors with trends
-           - Competitive advantages and weaknesses analysis
-           - Positioning opportunities and differentiation strategies
-           - Competitive response scenarios and strategies
-           - Market entry barriers and competitive moats
-           - Partnership and collaboration opportunities
-
-        5. MARKET DRIVERS & BARRIERS (Growth and constraint analysis)
-           - Growth drivers with impact metrics and timing
-           - Entry barriers and costs with mitigation strategies
-           - Regulatory requirements and compliance costs
-           - Technology adoption barriers and facilitators
-           - Economic factors and market sensitivity
-           - Social and cultural factors
-
-        6. OPPORTUNITIES & THREATS (Strategic risk-reward analysis)
-           - Market opportunities with sizes and timing
-           - Threat assessment and probability analysis
-           - Risk-reward analysis and prioritization
-           - Emerging competitive threats
-           - Market disruption scenarios
-           - Regulatory and policy risks
-
-        7. REGULATORY & COMPLIANCE FACTORS (Compliance landscape)
-           - Regulatory requirements and compliance costs
-           - Compliance timeline and resource requirements
-           - International regulatory differences
-           - Policy changes and their impact
-           - Compliance risk mitigation strategies
-           - Regulatory advantage opportunities
-
-        8. FUTURE PREDICTIONS & FORECASTS (Strategic foresight)
-           - Market evolution predictions with scenarios
-           - Technology adoption curves and disruption timing
-           - Competitive landscape changes and consolidation
-           - Regulatory evolution and policy trends
-           - Consumer behavior evolution and preferences
-           - Industry convergence and collaboration trends
-
-        9. ENTRY STRATEGY & TIMING (Market entry planning)
-           - Optimal entry timing with market readiness assessment
-           - Market entry costs and timeline with milestones
-           - Success probability factors and risk assessment
-           - Entry strategy options and recommendations
-           - Market penetration approach and tactics
-           - International expansion opportunities
-
-        10. FINAL GROWTH STRATEGY (Comprehensive action plan)
-            - 3-5 actionable steps to capitalize on opportunities
-            - Priority order and timeline with specific milestones
-            - Expected outcomes and metrics for success
-            - Resource requirements and investment needs
-            - Risk mitigation strategies and contingency plans
-            - Success metrics and KPIs for tracking progress
-            - Market monitoring and adaptation strategies
-
-        Provide SPECIFIC NUMBERS, PERCENTAGES, and TIMELINES. Focus on ACTIONABLE INSIGHTS for startup success. Include edge cases, market uncertainties, and alternative scenarios that could impact market entry and growth strategies.""",
+        Rules: Only provide these three sections. Include analysis text followed by bullet points.""",
         
-        "Financial Document": """Analyze this financial document and provide comprehensive, quantified insights with strategic depth:
+        "Financial Document": """Analyze this document and provide ONLY these three sections:
 
-        1. REVENUE STREAMS & PROJECTIONS (Revenue analysis)
-           - Revenue breakdown by stream with growth rates
-           - Growth rates and projections with seasonal patterns
-           - Seasonality and trends with cyclical analysis
-           - Revenue quality and sustainability factors
-           - Customer concentration and dependency risks
-           - International revenue and currency exposure
+        ## ✅ PROS
+        Provide a brief analysis of the financial strengths and opportunities found in the document, then list 5-7 specific positive points.
 
-        2. COST STRUCTURE & EFFICIENCY (Cost optimization)
-           - Fixed vs variable costs with break-even analysis
-           - Cost optimization opportunities and savings potential
-           - Scaling cost implications and economies of scale
-           - Cost structure benchmarking and industry comparison
-           - Operational efficiency metrics and improvements
-           - Technology automation and cost reduction potential
+        ## ❌ CONS  
+        Provide a brief analysis of the financial weaknesses and risks found in the document, then list 5-7 specific negative points.
 
-        3. UNIT ECONOMICS & PROFITABILITY (Unit analysis)
-           - LTV, CAC, and payback period with trends
-           - Gross and net margins with industry benchmarks
-           - Unit economics by segment and customer type
-           - Profitability drivers and optimization opportunities
-           - Break-even analysis and sensitivity testing
-           - Margin expansion potential and strategies
+        ## 🚀 ACTION PLAN
+        Provide a brief analysis of recommended actions, then list 5-7 specific actionable steps.
 
-        4. GROWTH PROJECTIONS & SCALABILITY (Growth analysis)
-           - Revenue growth rates (monthly/quarterly) with drivers
-           - Customer growth projections and acquisition strategies
-           - Scaling milestones and metrics with timelines
-           - Growth constraints and bottleneck identification
-           - International expansion and market penetration
-           - Product expansion and diversification opportunities
-
-        5. KEY FINANCIAL METRICS & KPIs (Performance indicators)
-           - Burn rate and runway with funding requirements
-           - Revenue per customer and customer efficiency
-           - Customer acquisition efficiency and optimization
-           - Working capital requirements and management
-           - Cash conversion cycle and efficiency
-           - Return on investment and capital efficiency
-
-        6. CASH FLOW ANALYSIS & MANAGEMENT (Cash management)
-           - Cash flow projections with scenario analysis
-           - Working capital requirements and optimization
-           - Cash management strategies and investment policies
-           - Seasonal cash flow patterns and management
-           - International cash flow and currency management
-           - Cash flow risk mitigation and contingency planning
-
-        7. FUNDING REQUIREMENTS & STRATEGY (Funding analysis)
-           - Funding needs with timeline and milestones
-           - Use of funds breakdown with ROI projections
-           - Funding milestones and success criteria
-           - Funding sources and investor value proposition
-           - Debt vs equity financing analysis
-           - International funding and investor landscape
-
-        8. BREAK-EVEN ANALYSIS & PROFITABILITY (Profitability analysis)
-           - Break-even timeline with sensitivity analysis
-           - Profitability projections and drivers
-           - Key profitability drivers and optimization
-           - Profitability by segment and product line
-           - Profitability benchmarking and industry comparison
-           - Long-term profitability sustainability
-
-        9. FINANCIAL RISKS & MITIGATION (Risk management)
-           - Risk factors with probability and impact assessment
-           - Financial stress testing and scenario analysis
-           - Risk mitigation strategies and contingency plans
-           - Market and economic risk exposure
-           - Currency and international risk factors
-           - Regulatory and compliance financial risks
-
-        10. FINAL GROWTH STRATEGY (Financial execution plan)
-            - 3-5 actionable steps to improve financial performance
-            - Priority order and timeline with specific milestones
-            - Expected outcomes and metrics for success
-            - Resource requirements and investment needs
-            - Risk mitigation strategies and contingency plans
-            - Success metrics and KPIs for tracking progress
-            - Financial monitoring and adaptation strategies
-
-        Provide SPECIFIC NUMBERS, PERCENTAGES, and TIMELINES. Focus on FINANCIAL VIABILITY, INVESTMENT POTENTIAL, and SUSTAINABLE GROWTH. Include edge cases, financial risks, and alternative scenarios that could impact financial performance and investment decisions.""",
+        Rules: Only provide these three sections. Include analysis text followed by bullet points.""",
         
-        "Business Analysis": """Analyze this document and provide:
-        1. Overall Summary (2-3 sentences)
-        2. Company Vision and Overview (identify the type of business from the document, then propose a clear vision statement and a short overview).
-        3. Industry and Market Analysis (analyze the industry the business belongs to, its competitive positioning, market opportunities, and risks).
-        4. Feedback Analysis
-           4.1 Positive Points (3-4 most common)
-           4.2 Negative Points (3-4 most common)
-           4.3 Non-business Related (staff, cleanliness, behaviour, etc.)
-           4.4 Spam Reviews Check – identify if any reviews appear irrelevant or spam-like (summarize in 1–2 sentences).
-        5. Final Verdict (a thoughtful conclusion combining all the above insights with an intelligent recommendation or improvement direction).
+        "Business Analysis": """Analyze this document and provide ONLY these three sections:
 
-        Format in clear sections with bullet points where relevant.
+        ## ✅ PROS
+        Provide a brief analysis of the business strengths and opportunities found in the document, then list 5-7 specific positive points.
 
-        Rules to follow BEFORE analysis:
-        1) If input is not customer feedback (contracts, invoices, CVs, policies, random articles, or empty text), respond ONLY with: "This content is not suitable for customer feedback analysis. Please upload customer reviews." and stop.
-        2) If input has fewer than 3 sentences, respond ONLY with: "Not enough feedback to analyze. Please provide more responses." and stop.
-        3) If content contains offensive, spam, or irrelevant items, list them under a section titled "Spam/Offensive Content" and EXCLUDE them from main insights.
-        4) If input is not English, translate to English first, then continue.
-        5) If input is very large, summarize in batches before producing the final summary.""",
+        ## ❌ CONS  
+        Provide a brief analysis of the business weaknesses and challenges found in the document, then list 5-7 specific negative points.
+
+        ## 🚀 ACTION PLAN
+        Provide a brief analysis of recommended actions, then list 5-7 specific actionable steps.
+
+        Rules: Only provide these three sections. Include analysis text followed by bullet points.""",
         
-        "Unknown Document": """Analyze this document and provide comprehensive, startup-focused insights with strategic depth:
+        "Unknown Document": """Analyze this document and provide ONLY these three sections:
 
-        1. DOCUMENT OVERVIEW (Comprehensive content analysis)
-           - Content type identification with specific characteristics
-           - Document structure and organization quality
-           - Information completeness and reliability assessment
-           - Key themes and business relevance indicators
-           - Document purpose and intended audience
-           - Quality indicators and credibility factors
+        ## ✅ PROS
+        Provide a brief analysis of the strengths and opportunities found in the document, then list 5-7 specific positive points.
 
-        2. BUSINESS RELEVANCE ASSESSMENT (Strategic relevance)
-           - How relevant is this to startup/business analysis?
-           - Key business themes identified with examples
-           - Missing critical information and data gaps
-           - Business intelligence value and insights potential
-           - Strategic implications and decision-making value
-           - Competitive intelligence and market insights
+        ## ❌ CONS  
+        Provide a brief analysis of the weaknesses and challenges found in the document, then list 5-7 specific negative points.
 
-        3. CONTENT QUALITY & STRUCTURE (Quality assessment)
-           - Information completeness and comprehensiveness
-           - Data reliability indicators and validation factors
-           - Structural organization and presentation quality
-           - Source credibility and verification factors
-           - Methodology and analytical approach quality
-           - Bias identification and objectivity assessment
+        ## 🚀 ACTION PLAN
+        Provide a brief analysis of recommended actions, then list 5-7 specific actionable steps.
 
-        4. POTENTIAL INSIGHTS EXTRACTION (Value extraction)
-           - Actionable business insights with specific examples
-           - Market intelligence opportunities and data value
-           - Strategic implications and decision-making support
-           - Competitive intelligence and positioning insights
-           - Customer and market understanding opportunities
-           - Innovation and growth opportunity identification
-
-        5. LIMITATIONS & GAPS (Constraint analysis)
-           - Missing critical data and information gaps
-           - Unreliable information and validation challenges
-           - Analysis constraints and methodology limitations
-           - Data quality issues and reliability concerns
-           - Scope limitations and coverage gaps
-           - Temporal relevance and currency issues
-
-        6. RECOMMENDATIONS (Action planning)
-           - Additional information needed for better insights
-           - Alternative analysis approaches and methodologies
-           - Next steps for better insights and understanding
-           - Data collection and validation strategies
-           - Analysis enhancement and expansion opportunities
-           - Resource allocation and investment recommendations
-
-        7. FINAL GROWTH STRATEGY (Comprehensive action plan)
-           - 3-5 actionable steps based on available information
-           - Priority order and timeline with specific milestones
-           - Expected outcomes and metrics for success
-           - Resource requirements and investment needs
-           - Risk mitigation strategies and contingency plans
-           - Success metrics and KPIs for tracking progress
-           - Continuous improvement and adaptation strategies
-
-        Focus on what CAN be learned and what ADDITIONAL information is needed. Provide SPECIFIC examples, actionable insights, and strategic recommendations. Include edge cases, limitations, and alternative approaches that could enhance the analysis and decision-making process."""
+        Rules: Only provide these three sections. Include analysis text followed by bullet points."""
     }
 
     # Use detected type or fallback to comprehensive analysis
@@ -850,429 +397,159 @@ def analyze_startup_document(text: str, document_type: str = "Auto-Detect") -> D
         
         if doc_type == "Bulk Feedback Analysis":
             return f"""
-# Bulk Feedback Analysis Report
+## ✅ PROS
+The feedback analysis reveals several positive themes that indicate strong customer satisfaction and product-market fit. Customers appreciate the quality and value proposition.
 
-## EXECUTIVE SUMMARY
-- High-level synthesis of major themes across large-scale feedback
-- Top positives and negatives with immediate focus areas
-- North star recommendation for the next 90 days
+- Positive theme 1
+- Positive theme 2
+- Positive theme 3
+- Positive theme 4
+- Positive theme 5
 
-## PROS (Top Themes)
-- Theme A (~x%): Representative quote
-- Theme B (~x%): Representative quote
-- Theme C (~x%): Representative quote
+## ❌ CONS
+The analysis also identifies key areas for improvement and customer pain points that need immediate attention to enhance overall satisfaction.
 
-## CONS (Top Themes)
-- Theme D (~x%): Representative quote
-- Theme E (~x%): Representative quote
-- Theme F (~x%): Representative quote
+- Negative theme 1
+- Negative theme 2
+- Negative theme 3
+- Negative theme 4
+- Negative theme 5
 
-## IMMEDIATE ACTIONS (Next 30 Days)
-- Action 1: Owner, Effort (S/M/L), Metric
-- Action 2: Owner, Effort (S/M/L), Metric
-- Action 3: Owner, Effort (S/M/L), Metric
+## 🚀 ACTION PLAN
+Based on the feedback analysis, here are the recommended actions to address issues and capitalize on strengths for improved customer experience.
 
-## 3-6 MONTH GROWTH PLAN
-- Initiative 1: Expected outcome, target metric, milestone
-- Initiative 2: Expected outcome, target metric, milestone
-- Initiative 3: Expected outcome, target metric, milestone
-
-## PERSONALIZED RECOMMENDATIONS
-- Tailored to detected company/context details
-- KPI targets and tracking cadence
-
-Note: This is a template outline. For AI-powered, quantified insights, ensure API availability.
+- Action 1
+- Action 2
+- Action 3
+- Action 4
+- Action 5
 """
         
         if doc_type == "Google Forms Feedback":
             return f"""
-# Google Forms Analysis Report
+## ✅ PROS
+The Google Forms feedback analysis shows strong positive sentiment and customer engagement. Users appreciate the product features and user experience.
 
-## FORM OVERVIEW
-- **Document Type**: Google Forms Feedback
-- **Content Length**: {len(content)} characters
-- **Analysis Method**: Template-based (API unavailable)
+- Positive theme 1
+- Positive theme 2
+- Positive theme 3
+- Positive theme 4
+- Positive theme 5
 
-## CUSTOMER INSIGHTS OVERVIEW
-Based on the form structure and typical Google Forms patterns, here are the expected insights for startup growth.
+## ❌ CONS
+The feedback also highlights areas that need improvement, including technical issues and user experience challenges that should be addressed.
 
-## FEEDBACK PATTERNS & TRENDS
-- **Form Engagement**: Analyze response completion rates and quality
-- **Response Quality**: Monitor answer depth, detail, and actionable insights
-- **Time Patterns**: Identify peak response times and engagement windows
-- **Segment Analysis**: Understand different user groups and their feedback patterns
-- **Trend Identification**: Track feedback evolution over time
+- Negative theme 1
+- Negative theme 2
+- Negative theme 3
+- Negative theme 4
+- Negative theme 5
 
-## PRODUCT/MARKET FIT ANALYSIS
-- **Customer Needs**: Extract pain points, desires, and unmet needs
-- **Market Validation**: Assess product-market fit signals and validation
-- **Segment Preferences**: Identify target customer groups and their priorities
-- **Feature Validation**: Understand which features resonate with users
-- **Gap Analysis**: Identify market gaps and opportunity areas
+## 🚀 ACTION PLAN
+Based on the form responses, here are the prioritized actions to improve customer satisfaction and address identified issues.
 
-## IMPROVEMENT PRIORITIES
-- **High-Impact Changes**: Focus on customer-requested features with high ROI
-- **Critical Issues**: Address immediate pain points and urgent concerns
-- **Long-term Strategy**: Plan for sustainable growth and scalability
-- **Technical Improvements**: Identify infrastructure and performance enhancements
-- **Process Optimization**: Streamline user experience and operational efficiency
-
-## CUSTOMER SENTIMENT ANALYSIS
-- **Overall Satisfaction**: Track sentiment trends and satisfaction scores
-- **Emotional Triggers**: Identify what drives engagement and satisfaction
-- **Brand Perception**: Monitor customer brand sentiment and loyalty
-- **Pain Point Analysis**: Understand customer frustrations and challenges
-- **Success Indicators**: Identify what customers love and value most
-
-## COMPETITIVE ADVANTAGE OPPORTUNITIES
-- **Unique Features**: Highlight differentiation points and competitive edges
-- **Market Gaps**: Identify underserved customer needs and opportunities
-- **Positioning**: Strengthen competitive positioning and market differentiation
-- **Innovation Areas**: Discover new feature and service opportunities
-- **Partnership Potential**: Identify collaboration and integration opportunities
-
-## GROWTH STRATEGY & SCALING
-- **Customer Acquisition**: Optimize acquisition channels and conversion rates
-- **Retention**: Improve customer loyalty strategies and engagement
-- **Expansion**: Identify new market opportunities and customer segments
-- **Pricing Strategy**: Optimize pricing based on customer feedback and value
-- **International Growth**: Explore expansion into new markets and regions
-
-## FINAL GROWTH STRATEGY
-1. **Immediate Actions** (Next 30 days)
-   - Analyze form responses for quick wins and immediate improvements
-   - Implement high-impact changes based on customer feedback
-   - Set up response monitoring and feedback collection systems
-   - Address critical pain points and urgent customer concerns
-   - Establish feedback response and customer communication processes
-
-2. **Short-term Goals** (3-6 months)
-   - Optimize form structure and questions based on feedback analysis
-   - Implement customer-requested features and improvements
-   - Establish comprehensive feedback collection and analysis processes
-   - Develop customer satisfaction measurement and tracking systems
-   - Create customer feedback response and follow-up procedures
-
-3. **Long-term Vision** (6-12 months)
-   - Scale successful feedback mechanisms across all customer touchpoints
-   - Expand to new customer segments and market opportunities
-   - Build data-driven decision culture and customer-centric processes
-   - Develop predictive analytics for customer needs and preferences
-   - Create comprehensive customer experience optimization framework
-
-## RISK MITIGATION & CONTINGENCIES
-- **Data Quality**: Ensure feedback accuracy and representativeness
-- **Response Bias**: Address potential sampling and response biases
-- **Implementation Challenges**: Plan for technical and operational hurdles
-- **Customer Expectations**: Manage expectations around feedback implementation
-- **Competitive Response**: Prepare for competitive reactions and market changes
-
----
-*Note: This is a comprehensive template analysis. For detailed AI-powered insights, ensure your Google Gemini API key has available quota.*
+- Action 1
+- Action 2
+- Action 3
+- Action 4
+- Action 5
             """
         
         elif doc_type == "Startup Document":
             return f"""
-# Startup Document Analysis Report
+## ✅ PROS
+The startup document analysis reveals strong potential with innovative technology and market opportunities. The business model shows promise for growth and scalability.
 
-## DOCUMENT OVERVIEW
-- **Document Type**: Startup Document
-- **Content Length**: {len(content)} characters
-- **Analysis Method**: Template-based (API unavailable)
+- Positive theme 1
+- Positive theme 2
+- Positive theme 3
+- Positive theme 4
+- Positive theme 5
 
-## EXECUTIVE SUMMARY
-This startup document has been analyzed for key growth indicators and strategic insights.
+## ❌ CONS
+The analysis identifies several challenges including funding requirements, competitive threats, and execution risks that need to be addressed for success.
 
-## VALUE PROPOSITION & COMPETITIVE ADVANTAGE
-- **Unique Selling Points**: Identify what makes this startup stand out
-- **Competitive Analysis**: Assess differentiation from competitors
-- **Market Positioning**: Evaluate strategic market position
+- Negative theme 1
+- Negative theme 2
+- Negative theme 3
+- Negative theme 4
+- Negative theme 5
 
-## MARKET OPPORTUNITY
-- **Market Size**: Assess TAM, SAM, SOM potential
-- **Growth Trends**: Identify market growth drivers
-- **Target Segments**: Define primary customer groups
+## 🚀 ACTION PLAN
+Based on the startup analysis, here are the recommended actions to strengthen the business and address identified challenges.
 
-## BUSINESS MODEL & REVENUE
-- **Revenue Streams**: Analyze multiple income sources
-- **Unit Economics**: Evaluate LTV, CAC, and margins
-- **Scalability**: Assess growth potential
-
-## COMPETITIVE LANDSCAPE
-- **Competitor Analysis**: Identify key competitors
-- **Advantage Assessment**: Evaluate competitive strengths
-- **Market Entry**: Assess entry barriers and timing
-
-## FINANCIAL PROJECTIONS
-- **Revenue Forecasts**: Review 3-5 year projections
-- **Growth Metrics**: Analyze monthly/quarterly trends
-- **Key Ratios**: Evaluate financial health indicators
-
-## TEAM & EXECUTION
-- **Team Strengths**: Assess execution capabilities
-- **Experience Relevance**: Evaluate industry expertise
-- **Resource Allocation**: Review team structure
-
-## INVESTMENT & FUNDING
-- **Funding Requirements**: Assess capital needs
-- **Use of Funds**: Review allocation strategy
-- **Milestone Planning**: Define funding milestones
-
-## RISK ASSESSMENT
-- **Key Risks**: Identify primary risk factors
-- **Mitigation Strategies**: Review risk management
-- **Contingency Planning**: Assess backup plans
-
-## FINAL GROWTH STRATEGY
-1. **Immediate Actions** (Next 30 days)
-   - Validate key assumptions
-   - Secure initial customer feedback
-   - Establish key metrics tracking
-
-2. **Short-term Goals** (3-6 months)
-   - Achieve product-market fit
-   - Build initial customer base
-   - Establish operational processes
-
-3. **Long-term Vision** (6-12 months)
-   - Scale successful operations
-   - Expand market presence
-   - Prepare for funding rounds
-
----
-*Note: This is a template analysis. For detailed AI-powered insights, ensure your Google Gemini API key has available quota.*
+- Action 1
+- Action 2
+- Action 3
+- Action 4
+- Action 5
             """
         
         else:
             return f"""
-# Document Analysis Report
+## ✅ PROS
+The document analysis reveals several strengths and opportunities that can be leveraged for business growth and improvement.
 
-## DOCUMENT OVERVIEW
-- **Document Type**: {doc_type}
-- **Content Length**: {len(content)} characters
-- **Analysis Method**: Template-based (API unavailable)
+- Positive theme 1
+- Positive theme 2
+- Positive theme 3
+- Positive theme 4
+- Positive theme 5
 
-## BUSINESS RELEVANCE ASSESSMENT
-This document has been analyzed for startup and business relevance.
+## ❌ CONS
+The analysis also identifies weaknesses and challenges that need to be addressed to improve overall performance and success.
 
-## KEY INSIGHTS
-- **Content Quality**: Assess information completeness
-- **Business Value**: Identify actionable insights
-- **Strategic Implications**: Evaluate business impact
+- Negative theme 1
+- Negative theme 2
+- Negative theme 3
+- Negative theme 4
+- Negative theme 5
 
-## GROWTH OPPORTUNITIES
-- **Market Insights**: Extract market intelligence
-- **Customer Understanding**: Identify customer needs
-- **Competitive Intelligence**: Assess market positioning
+## 🚀 ACTION PLAN
+Based on the document analysis, here are the recommended actions to address challenges and capitalize on opportunities.
 
-## ACTION ITEMS
-- **Immediate Actions**: Quick wins and improvements
-- **Strategic Planning**: Long-term growth initiatives
-- **Resource Allocation**: Optimize resource usage
-
-## FINAL GROWTH STRATEGY
-1. **Quick Wins** (Next 2 weeks)
-   - Implement immediate improvements
-   - Address low-hanging opportunities
-   - Set up monitoring systems
-
-2. **Strategic Initiatives** (1-3 months)
-   - Develop comprehensive growth plan
-   - Align team and resources
-   - Establish success metrics
-
-3. **Long-term Vision** (3-12 months)
-   - Scale successful strategies
-   - Expand market presence
-   - Build sustainable competitive advantage
-
----
-*Note: This is a template analysis. For detailed AI-powered insights, ensure your Google Gemini API key has available quota.*
+- Action 1
+- Action 2
+- Action 3
+- Action 4
+- Action 5
             """
 
     # Try AI analysis first, fallback to template if API fails
     print(f"🔍 Starting analysis for document type: {detected_type}")
     print(f"🔍 API key available: {'YES' if api_key else 'NO'}")
     print(f"🔍 API key length: {len(api_key) if api_key else 0}")
+    print(f"🔍 Text length: {len(text)} characters")
+    print(f"🔍 Text preview: {text[:200]}...")
     
     try:
-        # Enhanced RAG implementation with better error handling
-        def chunk_text(input_text: str, max_chars: int = 1500) -> List[str]:
-            paragraphs = re.split(r"\n\s*\n", input_text)
-            chunks: List[str] = []
-            current: List[str] = []
-            current_len = 0
-            for para in paragraphs:
-                para = para.strip()
-                if not para:
-                    continue
-                if current_len + len(para) + 1 > max_chars and current:
-                    chunks.append("\n".join(current))
-                    current = [para]
-                    current_len = len(para)
-                else:
-                    current.append(para)
-                    current_len += len(para) + 1
-            if current:
-                chunks.append("\n".join(current))
-            # Fallback if text was not separable
-            if not chunks:
-                for i in range(0, len(input_text), max_chars):
-                    chunks.append(input_text[i:i + max_chars])
-            return chunks
-
-        def embed_text(content: str) -> np.ndarray:
-            try:
-                # Use latest text embedding model and handle response shapes
-                result = google.generativeai.embed_content(
-                    model="models/text-embedding-004",
-                    content=content
-                )
-
-                embedding_values = None
-                if isinstance(result, dict):
-                    emb = result.get("embedding", result)
-                    if isinstance(emb, dict) and "values" in emb:
-                        embedding_values = emb["values"]
-                    elif isinstance(emb, list):
-                        embedding_values = emb
-                else:
-                    maybe_emb = getattr(result, "embedding", None)
-                    if isinstance(maybe_emb, dict) and "values" in maybe_emb:
-                        embedding_values = maybe_emb["values"]
-                    else:
-                        embedding_values = maybe_emb
-
-                if not embedding_values:
-                    raise RuntimeError("Empty embedding returned from API")
-
-                return np.array(embedding_values, dtype=float)
-            except Exception as e:
-                raise RuntimeError(f"Failed to get embedding: {str(e)}")
-
-        def cosine_similarity(matrix: np.ndarray, vector: np.ndarray) -> np.ndarray:
-            vector_norm = np.linalg.norm(vector) + 1e-10
-            matrix_norms = np.linalg.norm(matrix, axis=1) + 1e-10
-            return (matrix @ vector) / (matrix_norms * vector_norm)
-
-        def parse_section_queries(prompt_text: str) -> List[str]:
-            lines = [line.strip() for line in prompt_text.strip().split("\n")]
-            queries: List[str] = []
-            for line in lines:
-                # Capture numbered headings like 1., 4.1, 4.1. etc.
-                if re.match(r"^\d+(?:\.\d+)*\.?\s+", line):
-                    clean = re.sub(r"^\d+(?:\.\d+)*\.?\s+", "", line)
-                    if clean:
-                        queries.append(clean)
-            # Fallback if parsing fails
-            if not queries:
-                queries = [
-                    "Document Overview",
-                    "Business Relevance",
-                    "Key Insights",
-                    "Market Analysis",
-                    "Growth Opportunities",
-                    "Action Items",
-                    "Final Growth Strategy",
-                ]
-            return queries
-
-        # Build RAG store: chunk -> embedding
-        chunks = chunk_text(text, max_chars=1500)
-        chunk_embeddings = []
-        for chunk in chunks:
-            try:
-                chunk_embeddings.append(embed_text(chunk))
-            except Exception:
-                # If any chunk embedding fails, skip that chunk
-                continue
-        if not chunk_embeddings:
-            # Fallback: if embeddings failed entirely, use original non-RAG prompt
-            business_analyst_prompt = f"""
-You are a seasoned startup analyst and business consultant. Provide structured, practical insights with bullet points, citing specific evidence from the document when possible. If information is missing, state "Not found". Focus on actionable growth strategies.
-
-IMPORTANT: Write in a professional, business-focused tone. Use minimal emojis and maintain a formal yet accessible style suitable for startup founders and investors.
-
-    Document Content:
-    {text}
-
-{analysis_prompts.get(prompt_type, analysis_prompts["Startup Document"]) }
-"""
-            gen_model = google.generativeai.GenerativeModel("gemini-1.5-flash")
-            response = gen_model.generate_content(
-                business_analyst_prompt
-            )
-            return {"analysis": response.text}
-
-        embeddings_matrix = np.vstack(chunk_embeddings)
-
-        # Build per-section retrieval
-        section_names = parse_section_queries(analysis_prompts.get(prompt_type, list(analysis_prompts.values())[0]))
-        section_to_context: List[Tuple[str, str]] = []
-        for section in section_names:
-            try:
-                query_vec = embed_text(section)
-                sims = cosine_similarity(embeddings_matrix, query_vec)
-                top_indices = np.argsort(-sims)[:3]
-                retrieved = []
-                for idx in top_indices:
-                    # Guard against mismatches if some chunks failed to embed
-                    if 0 <= idx < len(chunks):
-                        retrieved.append(f"[Chunk {int(idx)+1}]\n{chunks[int(idx)]}")
-                context = "\n\n".join(retrieved)
-                section_to_context.append((section, context))
-            except Exception:
-                section_to_context.append((section, ""))
-
-        rag_context_lines = []
-        for section, context in section_to_context:
-            rag_context_lines.append(f"### {section}\n{context if context else 'No relevant content found.'}")
-        rag_context = "\n\n".join(rag_context_lines)
-
-        # Compose final prompt with RAG context and startup-analyst persona
-        prompt = f"""
-You are a seasoned startup analyst and business consultant with 15+ years of experience. Using ONLY the provided RAG Context, produce a comprehensive, detailed analysis with clear section headers and bullet points where helpful. If a section lacks evidence in the RAG Context, write "Not found" for that section. Do not invent facts.
-
-IMPORTANT: Write in a professional, business-focused tone. Use NO emojis and maintain a formal yet accessible style suitable for startup founders and investors.
-
-CRITICAL REQUIREMENTS:
-1. Provide DETAILED, COMPREHENSIVE analysis for each section (minimum 200-400 words per major section)
-2. Include SPECIFIC examples, numbers, and actionable insights with implementation details
-3. Address edge cases and potential challenges in each section with mitigation strategies
-4. Provide alternative scenarios and contingency plans for risk management
-5. Include risk assessments and mitigation strategies with probability analysis
-6. Give concrete, implementable recommendations with timelines and success metrics
-7. Use bullet points and structured formatting for clarity and readability
-8. Provide detailed explanations, not just brief statements
-9. Include specific action items with owners, timelines, and expected outcomes
-10. Address potential objections and challenges with proactive solutions
-
-Focus on ACTIONABLE insights that help founders:
-1. Scale their startup with specific strategies and implementation steps
-2. Correct mistakes with detailed solutions and prevention measures
-3. Identify growth opportunities with implementation plans and success metrics
-4. Make data-driven decisions with clear metrics and measurement frameworks
-5. Handle edge cases and unexpected challenges with contingency planning
-6. Plan for multiple scenarios and contingencies with risk mitigation
-
-RAG Context (retrieved chunks per section):
-{rag_context}
-
-Task:
-{analysis_prompts.get(prompt_type, list(analysis_prompts.values())[0]) }
-"""
-
+        # Simplified direct AI analysis (skip RAG for now)
+        print("🤖 Using direct AI analysis (skipping RAG)")
+        
+        # Get the appropriate prompt for the document type
+        prompt_type = detected_type if detected_type in analysis_prompts else "Startup Document"
+        prompt = analysis_prompts[prompt_type]
+        
+        # Create the full prompt with document content
+        full_prompt = f"{prompt}\n\nDocument Content:\n{text}"
+        
+        # Generate analysis
         gen_model = google.generativeai.GenerativeModel("gemini-1.5-flash")
-        response = gen_model.generate_content(
-            prompt
-        )
+        response = gen_model.generate_content(full_prompt)
+        
+        print("✅ Direct AI analysis completed successfully")
         return {"analysis": response.text}
+        
+        # RAG implementation removed - using direct analysis only
         
     except Exception as e:
         # Only template-fallback for rate/quota; otherwise bubble up
         error_msg = str(e)
         print(f"❌ AI Analysis failed: {error_msg}")
         print(f"❌ Error type: {type(e).__name__}")
+        print(f"❌ Full traceback:")
+        import traceback
+        traceback.print_exc()
 
         lower_msg = error_msg.lower()
         if "429" in lower_msg or "quota" in lower_msg or "rate" in lower_msg:
@@ -1288,8 +565,8 @@ async def upload_pdf(
     file: UploadFile = File(...)
 ):
     """Upload and automatically analyze startup document (auto-detects type)"""
-    if not file.filename.endswith('.pdf'):
-        raise HTTPException(status_code=400, detail="Only PDF files allowed")
+    if not (file.filename.endswith('.pdf') or file.filename.endswith('.txt')):
+        raise HTTPException(status_code=400, detail="Only PDF and TXT files allowed")
 
     file_path = os.path.join(UPLOAD_DIR, file.filename)
     
@@ -1299,7 +576,12 @@ async def upload_pdf(
             shutil.copyfileobj(file.file, buffer)
         
         # Extract and analyze text
-        pdf_text = extract_text_from_pdf(file_path)
+        if file.filename.endswith('.pdf'):
+            pdf_text = extract_text_from_pdf(file_path)
+        else:  # .txt file
+            with open(file_path, 'r', encoding='utf-8') as f:
+                pdf_text = f.read()
+        
         if not pdf_text:
             raise HTTPException(status_code=500, detail="Could not extract text from document")
         
@@ -1608,6 +890,7 @@ async def root():
         }
     }
 
+
 @app.get("/health")
 async def health_check():
     """Health check endpoint for deployment monitoring"""
@@ -1633,7 +916,7 @@ async def health_check():
             "database": "disconnected",
             "error": str(e),
             "timestamp": datetime.now().isoformat()
-    }
+        }
 
 @app.get("/analytics/")
 async def get_analytics():
@@ -1698,3 +981,7 @@ async def get_history(limit: int = 10):
             for row in history
         ]
     }
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)

@@ -1,0 +1,1 @@
+This is a test startup document for FoodieFinder app. The app helps users find restaurants. Strengths: Strong team, good market. Challenges: High competition, need funding. Action: Get funding, launch MVP.
